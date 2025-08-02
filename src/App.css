@@ -1,0 +1,77 @@
+
+.header{
+  border:1px solid gray;
+}
+
+
+.app-container {
+  -webkit-app-region: drag; /* Makes the entire area draggable */
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 20px;
+  font-family: monospace;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Any interactive elements (e.g. buttons) inside must cancel drag */
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+
+
+
+.border-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px; /* adjust as needed */
+  margin: 0 auto;
+}
+
+.main {
+  padding: 1rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
+.main > * {
+    flex: 1;
+}
+
+.animated-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.animated-border rect {
+  fill: none;
+  stroke: #1E90FF; 
+  stroke-width: 3;
+  stroke-dasharray: calc((100% + 100%) * 2); /* perimeter of the rect */
+  stroke-dashoffset: calc((100% + 100%) * 2);
+  animation: drawBorder 60s linear infinite;
+}
+
+@keyframes drawBorder {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+body{
+  background-color: black;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  color: #00FFC6;
+font-weight: bold;
+
+}
